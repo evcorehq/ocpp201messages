@@ -44,6 +44,9 @@ section and links the pull request.
   `lint-levels`. `make test-all` is gone; `make check test` replaces it.
   No API change.
   ([#14](https://github.com/evcorehq/ocpp201messages/pull/14))
+- `scripts/annotate-go-diagnostics.sh` also works with bash 3.2, the version of
+  macOS. Its tests failed there, so `scripts/release.sh` stopped before the tag.
+  ([#17](https://github.com/evcorehq/ocpp201messages/pull/17))
 
 ## [1.1.0] - 2026-12-20
 
