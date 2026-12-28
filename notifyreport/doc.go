@@ -1,6 +1,9 @@
 // Package notifyreport implements the OCPP 2.0.1 NotifyReport message (Part 2,
 // Messages, section 1.40): NotifyReportRequest and NotifyReportResponse.
 //
+// The request goes from the Charging Station to the CSMS. It sends the
+// variables that a report asked for.
+//
 // NotifyReportRequest (section 1.40.1): "This contains the field definition of
 // the NotifyReportRequest PDU sent by the Charging Station to the CSMS."
 //

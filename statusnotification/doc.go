@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.59): StatusNotificationRequest and
 // StatusNotificationResponse.
 //
+// The request goes from the Charging Station to the CSMS. It reports the
+// status of a connector.
+//
 // StatusNotificationRequest (section 1.59.1): "This contains the field
 // definition of the StatusNotificationRequest PDU sent by the Charging Station
 // to the CSMS. This message might be removed in a future version of OCPP. It

@@ -2,6 +2,9 @@
 // NotifyMonitoringReport message (Part 2, Messages, section 1.39):
 // NotifyMonitoringReportRequest and NotifyMonitoringReportResponse.
 //
+// The request goes from the Charging Station to the CSMS. It sends the
+// monitors that GetMonitoringReport asked for.
+//
 // NotifyMonitoringReportRequest (section 1.39.1): "This contains the field
 // definition of the NotifyMonitoringRequest PDU sent by the Charging Station to
 // the CSMS."

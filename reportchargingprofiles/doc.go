@@ -2,6 +2,9 @@
 // ReportChargingProfiles message (Part 2, Messages, section 1.43):
 // ReportChargingProfilesRequest and ReportChargingProfilesResponse.
 //
+// The request goes from the Charging Station to the CSMS. It sends the
+// charging profiles that GetChargingProfiles asked for.
+//
 // ReportChargingProfilesRequest (section 1.43.1): "Reports charging profiles
 // installed in the Charging Station, as requested via a
 // GetChargingProfilesRequest message. The charging profile report can be split

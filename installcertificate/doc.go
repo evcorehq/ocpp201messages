@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.30): InstallCertificateRequest and
 // InstallCertificateResponse.
 //
+// The request goes from the CSMS to the Charging Station. It installs a root
+// certificate.
+//
 // InstallCertificateRequest (section 1.30.1): "Used by the CSMS to request
 // installation of a certificate on a Charging Station. Note: This message is
 // not for installing a TLS client certificate in a charging station. The
