@@ -17,6 +17,8 @@ section and links the pull request.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-28
+
 ### Documentation
 
 - The overview of the module lists every message by its sender, with a link
@@ -152,6 +154,7 @@ constructor.
   `internal/testutil/sample`
   ([#11](https://github.com/evcorehq/ocpp201messages/pull/11)).
 
-[Unreleased]: https://github.com/evcorehq/ocpp201messages/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/evcorehq/ocpp201messages/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/evcorehq/ocpp201messages/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/evcorehq/ocpp201messages/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/evcorehq/ocpp201messages/releases/tag/v1.0.0
