@@ -80,7 +80,7 @@ The full reference is on [pkg.go.dev](https://pkg.go.dev/github.com/evcorehq/ocp
 This package is part of [`ocpp201messages`](../README.md).
 
 _This file comes from the Go source: change the package comment or the example,
-then run `pkgreadme`._
+then run `make readmes`._
 
 [types.ChargingLimitSourceEnumType]: https://pkg.go.dev/github.com/evcorehq/ocpp201types#ChargingLimitSourceEnumType
 [types.CustomDataType]: https://pkg.go.dev/github.com/evcorehq/ocpp201types#CustomDataType
