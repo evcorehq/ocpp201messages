@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.5): ChangeAvailabilityRequest and
 // ChangeAvailabilityResponse.
 //
+// The request goes from the CSMS to the Charging Station. It takes the
+// station, an EVSE or a connector in or out of service.
+//
 // ChangeAvailabilityRequest (section 1.5.1): "This contains the field
 // definition of the ChangeAvailabilityRequest PDU sent by the CSMS to the
 // Charging Station."
