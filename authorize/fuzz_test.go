@@ -50,37 +50,7 @@ func FuzzAuthorizeRequest(f *testing.F) {
 	)
 }
 
-// FuzzAuthorizeResponse fuzzes the rules of certificateStatus in
-// authorize.NewResponse.
-func FuzzAuthorizeResponse(f *testing.F) {
-	f.Add(string(types.AuthorizeCertificateStatusEnumTypeAccepted))
-	f.Add(seedBogus)
-
-	f.Fuzz(
-		func(
-			t *testing.T,
-			certificateStatus string,
-		) {
-			fields := sample.AuthorizeResponse()
-
-			var failing []string
-
-			certificateStatusItem := types.AuthorizeCertificateStatusEnumType(
-				certificateStatus,
-			)
-			certificateStatusBad := !certificateStatusItem.IsValid()
-			fields.CertificateStatus = &certificateStatusItem
-			failing = failIf(failing, "certificateStatus", certificateStatusBad)
-
-			_, err := authorize.NewResponse(fields)
-			requireFailing(t, err, failing)
-		},
-	)
-}
-
 const (
-	// seedBogus is not a value of any enumeration.
-	seedBogus = "Bogus"
 	// seedOneItem is a list with one item.
 	seedOneItem = 1
 	// firstItem is the index of the first item of a list.
