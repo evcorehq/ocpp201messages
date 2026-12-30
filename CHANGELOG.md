@@ -17,6 +17,11 @@ section and links the pull request.
 
 ## [Unreleased]
 
+### Bug Fixes
+
+- `publishfirmwarestatusnotification.NewRequest` refuses a request with status
+  Published and no location: "Required if status is Published."
+
 ### Build System
 
 - CI keeps the Go modules and the compiled code between runs, and skips its jobs
