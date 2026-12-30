@@ -20,7 +20,8 @@ section and links the pull request.
 ### Bug Fixes
 
 - `publishfirmwarestatusnotification.NewRequest` refuses a request with status
-  Published and no location: "Required if status is Published."
+  Published and no location: "Required if status is Published" (Part 2,
+  Messages, section 1.42.1).
   ([#32](https://github.com/evcorehq/ocpp201messages/pull/32))
 
 ### Build System
