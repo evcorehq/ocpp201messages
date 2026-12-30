@@ -27,6 +27,7 @@ section and links the pull request.
 
 - `CONTRIBUTING.md` says when the module path needs the major version, such as
   `/v2`.
+  ([#29](https://github.com/evcorehq/ocpp201messages/pull/29))
 
 ### Tests
 
@@ -50,10 +51,13 @@ section and links the pull request.
 - CI shows the last diagnostic of a tool also when its output has no line break
   at the end.
 - `scripts/release.sh` also stops for an untracked file, and removes the local
-  tag when no push address of origin has it, so the release can run again.
+  tag when every push address of origin refuses it, so the release can run
+  again.
+  ([#29](https://github.com/evcorehq/ocpp201messages/pull/29))
 - `make api-diff`, the check for a breaking change in CI and the annotations of
   CI handle a base without a `go.mod`, a long list of commits and a file name
   with a comma.
+  ([#29](https://github.com/evcorehq/ocpp201messages/pull/29))
 
 ## [1.1.1] - 2026-12-28
 
