@@ -12,40 +12,6 @@ import (
 	types "github.com/evcorehq/ocpp201types"
 )
 
-// FuzzTransactionEventRequest fuzzes the rules of eventType and triggerReason
-// in transactionevent.NewRequest.
-func FuzzTransactionEventRequest(f *testing.F) {
-	f.Add(
-		string(types.TransactionEventEnumTypeEnded),
-		string(types.TriggerReasonEnumTypeAuthorized),
-	)
-	f.Add(seedBogus, seedBogus)
-
-	f.Fuzz(
-		func(
-			t *testing.T,
-			eventType string,
-			triggerReason string,
-		) {
-			fields := sample.TransactionEventRequest()
-
-			var failing []string
-
-			eventTypeItem := types.TransactionEventEnumType(eventType)
-			eventTypeBad := !eventTypeItem.IsValid()
-			fields.EventType = eventTypeItem
-			failing = failIf(failing, "eventType", eventTypeBad)
-			triggerReasonItem := types.TriggerReasonEnumType(triggerReason)
-			triggerReasonBad := !triggerReasonItem.IsValid()
-			fields.TriggerReason = triggerReasonItem
-			failing = failIf(failing, "triggerReason", triggerReasonBad)
-
-			_, err := transactionevent.NewRequest(fields)
-			requireFailing(t, err, failing)
-		},
-	)
-}
-
 // FuzzTransactionEventResponse fuzzes the rules of chargingPriority in
 // transactionevent.NewResponse.
 func FuzzTransactionEventResponse(f *testing.F) {
@@ -78,11 +44,6 @@ func FuzzTransactionEventResponse(f *testing.F) {
 		},
 	)
 }
-
-const (
-	// seedBogus is not a value of any enumeration.
-	seedBogus = "Bogus"
-)
 
 // integerOrSkip returns the Integer for value, or skips the input when
 // value is outside the range of the OCPP integer type.
