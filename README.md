@@ -255,8 +255,8 @@ Response of each message with every field set:
 - Fuzz targets (`<pkg>/fuzz_test.go`): one for each message part with a
   range or a list of its own (22), named `Fuzz<Message>Request` or
   `Fuzz<Message>Response`. It fuzzes the integer rules, the number of items
-  of each list and the enumeration fields, and checks that the constructor
-  fails for exactly the fields that break a rule.
+  of each list and the enumeration fields of those parts, and checks that
+  the constructor fails for exactly the fields that break a rule.
 - Benchmarks (`<pkg>/bench_test.go`): `BenchmarkNew` measures the
   constructors of the messages on a hot path: MeterValues,
   StatusNotification and TransactionEvent, with every field set.
