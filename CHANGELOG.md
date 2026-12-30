@@ -17,6 +17,8 @@ section and links the pull request.
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-30
+
 ### Performance Improvements
 
 - `sendlocallist.NewRequest` looks for a repeated IdToken in one pass over the
@@ -196,7 +198,8 @@ constructor.
   `internal/testutil/sample`
   ([#11](https://github.com/evcorehq/ocpp201messages/pull/11)).
 
-[Unreleased]: https://github.com/evcorehq/ocpp201messages/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/evcorehq/ocpp201messages/compare/v1.1.2...HEAD
+[1.1.2]: https://github.com/evcorehq/ocpp201messages/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/evcorehq/ocpp201messages/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/evcorehq/ocpp201messages/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/evcorehq/ocpp201messages/releases/tag/v1.0.0
