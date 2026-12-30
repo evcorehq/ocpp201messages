@@ -17,6 +17,12 @@ section and links the pull request.
 
 ## [Unreleased]
 
+### Performance Improvements
+
+- `sendlocallist.NewRequest` looks for a repeated IdToken in one pass over the
+  list. Before, the time grew with the square of the number of entries: 40,000
+  entries took about 10 seconds.
+
 ### Build System
 
 - `scripts/release.sh` stops when the Full tests workflow did not pass for the

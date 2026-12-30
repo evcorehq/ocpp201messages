@@ -2,7 +2,7 @@ package sendlocallist
 
 import (
 	"errors"
-	"slices"
+	"strings"
 
 	"github.com/evcorehq/ocpp201messages/internal/check"
 	"github.com/evcorehq/ocpp201messages/internal/clone"
@@ -171,21 +171,28 @@ func (r Request) CustomData() *types.CustomDataType {
 	return clone.Pointer(r.customData)
 }
 
+// idTokenKey is an IdToken without its case: section 1.50.1 compares idToken
+// and type, and an identifierString ignores the case.
+type idTokenKey struct {
+	idToken string
+	kind    types.IdTokenEnumType
+}
+
 // checkUnique returns a [*types.ValidationError] for each item of list
 // whose IdToken an earlier item already has (section 1.50.1).
 func checkUnique(list []types.AuthorizationData) error {
 	var errs []error
 
+	seen := make(map[idTokenKey]struct{}, len(list))
+
 	for index, item := range list {
 		idToken := item.IdToken()
+		key := idTokenKey{
+			idToken: strings.ToLower(idToken.IdToken().Value()),
+			kind:    idToken.Type(),
+		}
 
-		duplicate := slices.ContainsFunc(
-			list[:index],
-			func(earlier types.AuthorizationData) bool {
-				return sameIdToken(earlier.IdToken(), idToken)
-			},
-		)
-		if duplicate {
+		if _, duplicate := seen[key]; duplicate {
 			errs = append(errs, check.Invalid(
 				check.Index(localAuthorizationListField, index)+idTokenPath,
 				idTokenType,
@@ -194,16 +201,11 @@ func checkUnique(list []types.AuthorizationData) error {
 				requestSection,
 			))
 		}
+
+		seen[key] = struct{}{}
 	}
 
 	return errors.Join(errs...)
-}
-
-// sameIdToken reports whether two IdTokens are the same: equal idToken
-// values, compared case-insensitively, and equal types.
-func sameIdToken(first, second types.IdTokenType) bool {
-	return first.IdToken().Equal(second.IdToken()) &&
-		first.Type() == second.Type()
 }
 
 // checkFull returns a [*types.ValidationError] for each item of
