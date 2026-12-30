@@ -23,6 +23,11 @@ section and links the pull request.
   list. Before, the time grew with the square of the number of entries: 40,000
   entries took about 10 seconds.
 
+### Documentation
+
+- `CONTRIBUTING.md` says when the module path needs the major version, such as
+  `/v2`.
+
 ### Tests
 
 - A test checks that each constructor and each accessor uses the field of its
@@ -44,6 +49,11 @@ section and links the pull request.
   ([#26](https://github.com/evcorehq/ocpp201messages/pull/26))
 - CI shows the last diagnostic of a tool also when its output has no line break
   at the end.
+- `scripts/release.sh` also stops for an untracked file, and removes the local
+  tag when no push address of origin has it, so the release can run again.
+- `make api-diff`, the check for a breaking change in CI and the annotations of
+  CI handle a base without a `go.mod`, a long list of commits and a file name
+  with a comma.
 
 ## [1.1.1] - 2026-12-28
 
