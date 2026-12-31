@@ -29,6 +29,7 @@ section and links the pull request.
 - Package `firmwarestatusnotification` says why a missing requestId is accepted
   with every status: L01.FR.20 and the table of the message contradict each
   other.
+  ([#35](https://github.com/evcorehq/ocpp201messages/pull/35))
 
 ### Build System
 
