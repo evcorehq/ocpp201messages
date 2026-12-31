@@ -24,6 +24,12 @@ section and links the pull request.
   Messages, section 1.42.1).
   ([#32](https://github.com/evcorehq/ocpp201messages/pull/32))
 
+### Documentation
+
+- Package `firmwarestatusnotification` says why a missing requestId is accepted
+  with every status: L01.FR.20 and the table of the message contradict each
+  other.
+
 ### Build System
 
 - Each pull request runs the strictness suite of `ocpp-conformance`: rules of the
